@@ -21,6 +21,10 @@ List any applicable check that wasn't completed, and why. See CONTRIBUTING.md, "
 
 <!-- Tick what applies. For anything that doesn't apply, write "N/A" and the reason. -->
 
+**Every change**
+
+- [ ] Pre-commit hooks ran on every commit, without bypassing them, and the required CI checks (`test`, `lint-pr-title`) pass
+
 **Release**
 
 - [ ] Version bumped in `pyproject.toml` **and** `CHANGELOG.md` entry written — or N/A (no capability change)

@@ -39,15 +39,23 @@ marked *(planned)* in `CONTRIBUTING.md` have no commands or gates yet: don't
 invent them or report them as passed.
 
 **Inspect or verify.** These don't change tracked files or data, apart from
-tool caches:
+tool caches and the gitignored `hadur.duckdb` session file:
 
 | Command | Purpose |
 |---|---|
 | `uv run ruff check .` | Lint |
 | `uv run ruff format --check` | Format check |
-| `uv run pytest` | Tests (see the caution below) |
-| `uv run pytest --cov=src --cov-report=term-missing` | Tests with a coverage report |
 | `duckdb hadur.duckdb -init setup/attach.sql` | Query session; attaches the layer catalogs read-only. Run from the project root |
+
+**Tests: run only once isolation from `data/` is confirmed.** Tests are meant
+to be non-mutating, but no one has yet verified that the existing suite leaves
+`data/` alone. Before running them locally, inspect what they read and write,
+and ask if in doubt. CI runs them on a clean checkout.
+
+| Command | Purpose |
+|---|---|
+| `uv run pytest` | Tests |
+| `uv run pytest --cov=src --cov-report=term-missing` | Tests with a coverage report |
 
 **Modify files, generated outputs or data:**
 
@@ -68,9 +76,6 @@ tool caches:
   `catalog/` only when your task authorises it.
 - `src/config.py` builds its paths from `HADUR_DATA_ROOT` when it's first
   imported. Setting the variable afterwards doesn't redirect reads or writes.
-- Nobody has yet verified that the existing test suite is isolated from
-  `data/`. Before running tests locally, inspect what they read and write, and
-  ask if in doubt.
 
 ## Working on a task
 
@@ -112,8 +117,9 @@ consequential:
 - access or expose secrets beyond what's explicitly authorised
 - modify source data or the full dataset outside the established boundaries
 
-You act under the engineer's own GitHub identity, so GitHub can't tell your
-actions apart from theirs. Separate agent identities and stronger permissions
+For now you work under supervised local use: on the engineer's machine,
+with the engineer supervising, and under their own GitHub identity, so GitHub
+can't tell your actions apart from theirs. Separate agent identities and stronger permissions
 come when autonomy, access, risk or need justifies them. These rules are
 expectations, not access controls.
 Tool-level safeguards are being set up under
@@ -131,8 +137,6 @@ remotely hosted model provider, so read what the task needs.
 - Fill in every section of the [PR template](.github/PULL_REQUEST_TEMPLATE.md).
   In *Verification*, report only what you actually ran (see [verification
   evidence](CONTRIBUTING.md#verification-evidence)).
-- Use `Refs #N` unless the PR fully delivers the issue, in which case use
-  `Closes #N`.
 - When you finish a session, tell the engineer what's done, what's incomplete,
   and where the work stands.
 
