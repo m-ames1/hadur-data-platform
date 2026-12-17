@@ -2,7 +2,24 @@
 
 <!-- What this PR does and why. -->
 
+## Related issue
+
+<!-- "Refs #N", or "Closes #N" if this PR fully delivers the issue. Write "None" if there isn't one. -->
+
+## Decisions, assumptions and deviations
+
+<!-- Meaningful ones only: decisions, assumptions, trade-offs, and deviations from the issue or plan. Write "None" if none. -->
+
+## Verification
+
+<!--
+Commands actually run, with summarised results (no full logs, secrets or unnecessary record-level detail).
+List any applicable check that wasn't completed, and why. See CONTRIBUTING.md, "Verification evidence".
+-->
+
 ## Checklist
+
+<!-- Tick what applies. For anything that doesn't apply, write "N/A" and the reason. -->
 
 **Release**
 
@@ -16,7 +33,11 @@
 
 **Quality**
 
-- [ ] `uv run pytest --cov=src --cov-report=term-missing` — all tests pass, no unexpected skips, new code covered
+- [ ] `uv run pytest --cov=src --cov-report=term-missing` — all tests pass, no unexplained skips
+- [ ] New or changed functionality has meaningful tests that establish the intended behaviour
+- [ ] Reproducible bug fixed: regression test added, written first where practical
+- [ ] Table contents could change: data verification done, with evidence under *Verification* (full local batch where applicable)
+- [ ] No verification weakened to make something pass, unless the change follows an agreed change in requirements
 
 **Docs**
 
