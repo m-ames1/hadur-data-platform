@@ -136,6 +136,8 @@ Pre-commit hooks run Ruff automatically on staged files. See [CONTRIBUTING.md](C
 ├── uv.lock                           # Locked dependency graph
 ├── requirements.txt                  # Pinned export consumed by the Airflow image build
 ├── .env.example                      # Template for local Airflow secrets
+├── AGENTS.md                         # Operating instructions for AI coding agents
+├── CLAUDE.md                         # Imports AGENTS.md for Claude Code
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 └── LICENSE
@@ -350,7 +352,8 @@ The era opens with a second hand-coded pass over the *same* Meridian Health feed
 | Document | Contents |
 |---|---|
 | [CHANGELOG.md](CHANGELOG.md) | Per-release history, each with an explicit *Known limitations* section |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Branching model, commit and PR conventions, CI and merge rules, SemVer policy, catalog conventions |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Development workflow, definition of done, testing and data-validation standards, review and merge rules, branching, commit and PR conventions, CI, SemVer policy, catalog conventions |
+| [AGENTS.md](AGENTS.md) | Operating instructions for AI coding agents: commands, authority, stop conditions, review steps |
 | [docs/adr/](docs/adr/) | Architecture decision records — why the system is shaped the way it is |
 | [docs/suppliers/meridian_health.md](docs/suppliers/meridian_health.md) | Provider scope and why an IDN was chosen |
 | [docs/raw-data/schema/](docs/raw-data/schema/) | Synthea table reference, grouped by domain |
